@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body{
+    background-color:black;
+    height: 100vh;
+}
+
+
+.containers{
+    max-width: 1330px;
+    margin: 0 auto;
+}
