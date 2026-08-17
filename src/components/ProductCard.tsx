@@ -9,7 +9,7 @@ const ProductCard:FC<{item:ProductType, icon1:any, icon2:any}> = ({item, icon1, 
 
   return (
     <div className="w-[350px] p-3 rounded-2xl bg-gray-950 shadow-lg hover:shadow-2xl hover:scale-[1.03] duration-700 shadow-white text-white">
-        <img className="mb-[15px] rounded-2xl object-contain mx-auto" src={item.images[0]} alt="Product Img" width={300} height={200} />
+        <img className="mb-[20px] rounded-2xl object-contain mx-auto" src={item.images[0]} alt="Product Img" width={300} height={200} />
         <div className="p-3">
             <h2 className="text-[22px] mb-2 font-bold line-clamp-1 ">{item.title}</h2>
             <p className="mb-2 line-clamp-2">{item.description}</p>

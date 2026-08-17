@@ -9,8 +9,8 @@ import { LikeIcon, SaveIcon } from "../assets/icons"
 
 const Home = () => {
   const navigate = useNavigate()
-  const likes = useSelector((state: RootState) => state.like.likeList)
-  const saved = useSelector((state: RootState) => state.save.saveList)
+  const likes = useSelector((state: RootState) => state.like)
+  const saved = useSelector((state: RootState) => state.save)
   // const likes = useSelector((state:{likeList:ProductType[]}) => state.likeList)
   // const saved = useSelector((state:{saveList:ProductType[]}) => state.saveList)
   const [products, setProducts] = useState<ProductType[]>([])
