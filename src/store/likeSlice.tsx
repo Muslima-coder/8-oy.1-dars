@@ -1,23 +1,31 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { ProductType } from "../@types/ProductType";
 
-const initialState:ProductType[] = []
+const initialState: ProductType[] = []
 
 export const likeSlice = createSlice({
-    name:"likeList",
+    name: "likeList",
     initialState,
-    reducers:{
-        collectLikeList:(state, action: PayloadAction<ProductType>) => {
-            const isBor = state.some((item:any) => item.id == action.payload.id)
-            if(isBor){
-                const deleteIndex = state.findIndex((item:any) => item.id == action.payload.id)
-                state.splice(deleteIndex, 1)
-            }
-            else{
+    reducers: {
+        collectLikeList: (state, action: PayloadAction<ProductType>) => {
+            const existingIndex = state.findIndex((item) => item.id === action.payload.id)
+            
+            if (existingIndex >= 0) {
+                // Remove if already exists
+                state.splice(existingIndex, 1)
+            } else {
+                // Add if doesn't exist
                 state.push(action.payload)
             }
+        },
+        removeLike: (state, action: PayloadAction<number>) => {
+            return state.filter((item) => item.id !== action.payload)
+        },
+        clearLikes: () => {
+            return []
         }
     }
 })
 
-export const {collectLikeList} = likeSlice.actions
+export const { collectLikeList, removeLike, clearLikes } = likeSlice.actions
+export default likeSlice.reducer
